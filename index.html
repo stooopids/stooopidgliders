@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stooopid Gliders · MTL Ice Skate Crew</title>
+<meta name="description" content="A beginner-friendly ice skating crew in Montréal. Every Sunday 11:30–13:00 at the Esplanade Tranquille rink. Rentals on site.">
+<meta name="theme-color" content="#173a5c">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Stooopid Gliders · MTL Ice Skate Crew">
+<meta property="og:description" content="cus life is better when you’re on your edges :) Sundays 11:30–13:00, Esplanade Tranquille. Beginners welcome, anyone can skate.">
+<meta property="og:image" content="img/og.jpg?v=30">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:locale" content="en_CA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&family=JetBrains+Mono:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<!-- the hero photo is what everyone sees first: start loading it early -->
+<link rel="preload" as="image" href="img/hero-desktop.webp?v=30">
+<link rel="stylesheet" href="css/site.css?v=2026-11-26q">  <!-- bump ?v= after editing the CSS so browsers fetch the new file -->
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="stage">
+  <!-- The owner's photo of the Esplanade Tranquille rink; the same file is cropped by CSS on every screen size. -->
+  <div class="art">
+    <img class="sky-art" src="img/hero-desktop.webp?v=30" width="1500" height="1125" alt="Skaters on the outdoor rink at Esplanade Tranquille in Montréal, with the downtown towers behind">
+  </div>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <img class="mascot" src="img/mascot.webp?v=30" width="800" height="786" alt="The Stooopid Gliders duck, smiling on skates in a blue toque and red scarf">
+  <nav class="top" aria-label="Links"><a class="pill" href="https://stooopidsocial.vercel.app/" target="_blank" rel="noopener">More Stooopidities ↗</a></nav>
+  <section class="panel">
+    <span class="kicker"><span class="dot"></span>MTL Ice Skate Crew</span>
+    <h1 id="crewName">Stooopid Gliders</h1>
+    <div class="sub">
+      <!-- the invitation first; the edges line signs off in the crew's voice -->
+      <div class="head"><span class="fr">Come skate with us, it’s free to join!</span></div>
+      <ul class="rows">
+        <li><i>✻</i><span class="fr">Sundays 11:30 – until the Chai runs out</span></li>
+        <li><i>✻</i><span class="fr">Beginners welcome, come solo or with friends</span></li>
+        <li><i>✻</i><span class="fr">Skate rentals on site</span></li>
+        <li><i>✻</i><span class="fr">Patinoire de l’esplanade Tranquille, 1442 Rue Clark</span></li>
+      </ul>
+      <p class="sign"><span class="fr">cus life is better when you’re <em>on your edges</em> :)</span></p>
+    </div>
+  </section>
+  <a class="cta" href="#when" lang="en">More details <span aria-hidden="true">↓</span></a>
+  <div class="hero-space" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+<!-- sunset sky, then the frozen pond -->
+<section class="sky" id="when">
+  <header class="sh reveal"><h2>I’m curious. Tell me more!</h2></header>
+</section>
+<svg class="shore" viewBox="0 0 1440 46" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 0 H1440 V18 C1300 40 1160 10 1020 26 S740 44 600 28 S300 12 160 30 S40 34 0 22 Z" fill="#f3b89a"/>
+  <path d="M0 22 C40 34 120 34 160 30 S460 12 600 28 S880 40 1020 26 S1300 40 1440 18" fill="none" stroke="#fff" stroke-width="4" opacity=".9"/>
+</svg>
+
+<div class="ice-zone" id="ice">
+  <canvas class="scratch" aria-hidden="true"></canvas>
+  <div class="skate-cursor" aria-hidden="true"><img src="img/duck.webp" alt=""></div>
+  <div class="glints" aria-hidden="true"></div>
+  <p class="ice-hint" aria-hidden="true"><span class="for-mouse">✻ Your cursor is a skate</span><span class="for-touch">✻ Drag a finger on the ice</span></p>
+
+  <div class="floes">
+    <article class="floe l reveal"><div class="bob">
+      <div class="fbody">
+        <span class="ffr">Where is it?</span>
+        <p class="fa"><b>Patinoire de l’esplanade Tranquille</b><br>1442 Rue Clark, Montréal</p>
+        <a class="mini" href="https://www.openstreetmap.org/search?query=1442%20Rue%20Clark%2C%20Montr%C3%A9al" target="_blank" rel="noopener">Map ↗</a>
+      </div>
+    </div></article>
+    <article class="floe r reveal"><div class="bob">
+      <div class="fbody">
+        <span class="ffr">When is it?</span>
+        <p class="fa">We skate every Sunday from 11:30am until the home-made chai runs out. We skate and then warm up in the Café next to the skating rink.</p>
+        <details class="dd">
+          <summary>Ice clearing times</summary>
+          <p>The ice clearing times are 30 min long, happening at 11 a.m., 1 p.m., 3 p.m., 5 p.m., 7 p.m., and 9 p.m. (tentative)</p>
+        </details>
+      </div>
+    </div></article>
+    <article class="floe c reveal"><div class="bob">
+      <div class="fbody">
+        <span class="ffr">How do I find you guys?</span>
+        <p class="fa">Skate leaders will be wearing a bandana to help y’all find us. We’ll post more info on <a href="https://www.instagram.com/stooopidgliders/" target="_blank" rel="noopener">our Instagram story</a> the morning of.</p>
+      </div>
+    </div></article>
+    <article class="floe l reveal"><div class="bob">
+      <div class="fbody">
+        <span class="ffr">What if I don’t know how to skate?</span>
+        <p class="fa">That’s okay! We have everyone, from folks nervously clinging on the billboards to hooligans on ice. We all started somewhere (on the ground of the skating rink), and we’re happy to help you learn :)</p>
+      </div>
+    </div></article>
+    <article class="floe r reveal"><div class="bob">
+      <div class="fbody">
+        <span class="ffr">How much is it?</span>
+        <p class="fa">Showing up is free! You can bring your own skates, or the venue offers rentals. Note we are not formally affiliated with the venue.</p>
+        <a class="mini" href="https://www.quartierdesspectacles.com/en/place/esplanade-tranquille-skating-rink" target="_blank" rel="noopener">Venue link ↗</a>
+      </div>
+    </div></article>
+  </div>
+  <p class="cancel reveal"><b>Cancelled? We’ll post it on our <a href="https://www.instagram.com/stooopidgliders/" target="_blank" rel="noopener">Instagram</a> story.</b></p>
+</div>
+
+<svg class="edge" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 0 H1440 V28 C1300 60 1180 20 1040 40 S760 70 620 44 S320 20 180 46 S40 52 0 36 Z" fill="#dde9f2"/>
+  <path d="M0 36 C40 52 120 50 180 46 S460 18 620 44 S900 62 1040 40 S1300 60 1440 28" fill="none" stroke="#fff" stroke-width="4" opacity=".9"/>
+</svg>
+
+</main>
+
+<footer class="deep" id="follow">
+  <header class="sh reveal"><h2>Follow us</h2></header>
+  <nav class="links reveal" aria-label="Follow us">
+    <a href="https://www.instagram.com/stooopidgliders/" target="_blank" rel="noopener">Instagram<small>@stooopidgliders</small></a>
+    <a href="https://stooopidsocial.vercel.app/" target="_blank" rel="noopener">Stooopid Social Hub<small>stooopidsocial.vercel.app</small></a>
+  </nav>
+  <p class="motto reveal">cus life is better when you’re <em>on your edges</em> :)</p>
+  <p class="foot">© 2026 Stooopid Gliders · Montréal · Be good. Be kind. Be Stooopid.</p>
+</footer>
+
+<script src="js/hero.js?v=2026-11-22c"></script>
+<script src="js/page.js?v=2026-11-26n"></script>
+<script src="js/ice.js?v=2026-11-22c"></script>
+</body>
+</html>

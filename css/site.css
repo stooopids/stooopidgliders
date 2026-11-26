@@ -1,0 +1,276 @@
+/* Stooopid Gliders, site C: the painted golden-hour hero over the scrapeable ice.
+   Two type families: Space Mono for headings, JetBrains Mono for text (Google Fonts). */
+:root{--deep:#1d5f8a;--deep-dark:#0f2f48;--navy:#173a5c;--ink:#1b1b24;--white:#fff;--ice:#f6fbfb;--beak:#f0a033;
+  --brown:#4a1f15;--rust:#b65a25;--peach1:#f8cf9a;--peach2:#f3a676;--water2:#6fb3c8;
+  --floe:#fbf1e3;--floe-rim:#8d92c9;--floe-side:#6a6eb2;--floe-dark:#3d4183;--cream:#eef5f3;--grid:#c9dde0;
+  --pond:#e9f0f7;
+  --head:"Space Mono",ui-monospace,monospace;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ink)}
+body{overflow-x:hidden;font-family:var(--mono)}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--beak);outline-offset:3px}
+/* skip link: hidden until a keyboard user tabs to it */
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--ink);color:#fff;padding:10px 14px;border-radius:999px;font:500 13px var(--mono);text-decoration:none}
+.skip:focus{top:12px}
+
+/* ---------- hero: the owner's photo (landscape and portrait versions) ---------- */
+.stage{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:linear-gradient(#ac9aa0,#cfa99a)}
+.art{position:absolute;inset:0;overflow:hidden;container-type:size}
+/* readability: the whole photo is dimmed a little, and a bit more on the text side. No blur. */
+.art::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:linear-gradient(90deg,rgba(15,30,50,.42),rgba(15,30,50,.3) 45%,rgba(15,30,50,.22))}
+/* the photo fills the hero and drifts slowly */
+.sky-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform-origin:68% 70%;animation:drift 26s ease-in-out infinite alternate}
+/* the happy mascot sits on the snow in the corner of the first screen; it tilts when you point at it */
+.mascot{position:absolute;z-index:2;right:7vw;bottom:128px;width:clamp(150px,21vw,300px);height:auto;transform:rotate(-5deg);
+  filter:drop-shadow(0 8px 0 rgba(15,47,72,.4));transition:transform .25s cubic-bezier(.2,.9,.3,1.4)}
+.mascot:hover{transform:rotate(4deg) scale(1.05)}
+@media (max-aspect-ratio:13/10){
+  .art::after{background:linear-gradient(rgba(15,30,50,.45),rgba(15,30,50,.3) 50%,rgba(15,30,50,.22))}
+}
+/* wide screens only: the mascot skates back and forth across the rink, turning around at each end */
+@media (min-aspect-ratio:13/10){
+  .mascot{right:auto;left:44vw;transform-origin:50% 90%;animation:skate 16s ease-in-out infinite;pointer-events:none}
+}
+@keyframes skate{
+  0%{transform:translate(0,0) scaleX(1) rotate(-4deg)}
+  12%{transform:translate(7vw,-5px) scaleX(1) rotate(-1deg)}
+  24%{transform:translate(14vw,0) scaleX(1) rotate(-4deg)}
+  36%{transform:translate(21vw,-5px) scaleX(1) rotate(-1deg)}
+  46%{transform:translate(28vw,0) scaleX(1) rotate(-4deg)}
+  50%{transform:translate(28vw,-14px) scaleX(-1) rotate(4deg)}
+  54%{transform:translate(28vw,0) scaleX(-1) rotate(4deg)}
+  62%{transform:translate(21vw,-5px) scaleX(-1) rotate(1deg)}
+  74%{transform:translate(14vw,0) scaleX(-1) rotate(4deg)}
+  86%{transform:translate(7vw,-5px) scaleX(-1) rotate(1deg)}
+  96%{transform:translate(0,0) scaleX(-1) rotate(4deg)}
+  98%{transform:translate(0,-14px) scaleX(1) rotate(-4deg)}
+  100%{transform:translate(0,0) scaleX(1) rotate(-4deg)}
+}
+@media (max-aspect-ratio:13/10){.mascot{right:5vw;bottom:24px;width:clamp(150px,44vw,300px)}}
+@keyframes drift{from{transform:scale(1.01)}to{transform:scale(1.06)}}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+h1 .w{white-space:nowrap}
+
+/* small top bar over the painting: brand on the left, Linktree on the right */
+.top{position:absolute;z-index:3;left:0;right:0;top:0;display:flex;justify-content:flex-end;padding:18px 22px;pointer-events:none}
+.top a{pointer-events:auto}
+.pill{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:700 13px var(--head);color:var(--navy);
+  background:var(--ice);border:3px solid var(--ink);border-radius:40px;padding:7px 14px;box-shadow:0 5px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.pill:hover{transform:translateY(2px);box-shadow:0 3px 0 var(--ink)}
+
+/* the card is in the flow, so on a short window the hero grows to fit it instead of being cut off */
+.panel{position:relative;z-index:2;margin-left:4vw;padding:8vh 0 40px;width:min(540px,42vw)}
+.panel .sub{max-width:410px}
+@media (min-aspect-ratio:13/10) and (min-height:501px){
+  .panel .sub{max-width:480px;padding:13px 20px 15px;border-width:4px;border-radius:16px;box-shadow:0 9px 0 var(--ink)}
+  .panel .head .fr{font-size:18px}.panel .head .en{font-size:13px}
+  .panel .sign .fr{font-size:14px}.panel .sign .en{font-size:12px}
+  .panel .rows{margin-top:12px;padding-top:11px;gap:8px}
+  .panel .rows li{grid-template-columns:18px 1fr;column-gap:8px}
+  .panel .rows i{font-size:15px}
+  .panel .rows .fr{font-size:16px}.panel .rows .en{font-size:12.5px}
+}
+.kicker{display:inline-flex;align-items:center;gap:8px;font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--white);
+  background:rgba(23,58,92,.55);border-radius:40px;padding:6px 12px;margin-bottom:16px;backdrop-filter:blur(4px);opacity:0;animation:rise .6s .2s forwards}
+.kicker .dot{width:7px;height:7px;border-radius:50%;background:var(--beak)}
+h1{font:700 clamp(30px,min(6.4vw,11vh),100px)/.95 var(--head);margin:0;color:var(--white);
+  -webkit-text-stroke:5px var(--navy);paint-order:stroke fill;text-shadow:0 9px 0 var(--navy),0 0 28px rgba(15,47,72,.55)}
+h1 .ch{display:inline-block;opacity:0}
+.sub{margin-top:22px;display:inline-flex;flex-direction:column;gap:2px;background:var(--ice);border:3px solid var(--ink);max-width:100%;
+  border-radius:14px;padding:10px 16px 12px;box-shadow:0 7px 0 var(--ink);opacity:0;animation:rise .6s 1.3s cubic-bezier(.2,.9,.3,1.2) forwards}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.fr{display:block;font:700 14px/1.25 var(--head);color:var(--navy)}
+.en{display:block;font:500 11px/1.3 var(--mono);color:var(--navy)}
+.head .fr{font-size:16px}.head .en{font-size:11.5px;margin-top:3px}
+.sub em{font-style:normal;color:var(--deep);background:linear-gradient(transparent 62%,#ffe1a8 62%)}
+.rows{list-style:none;margin:10px 0 0;padding:9px 0 0;border-top:2px dashed var(--grid);display:flex;flex-direction:column;gap:6px}
+.rows li{display:grid;grid-template-columns:16px 1fr;column-gap:6px;opacity:0;animation:rise .45s cubic-bezier(.2,.9,.3,1.2) forwards}
+.rows li:nth-child(1){animation-delay:1.7s}.rows li:nth-child(2){animation-delay:1.85s}
+.rows li:nth-child(3){animation-delay:2s}.rows li:nth-child(4){animation-delay:2.15s}
+.rows i{grid-row:span 2;font-style:normal;color:var(--deep);font:700 13px/1.3 var(--head)}
+.rows .en{grid-column:2}
+.hero-space{display:none}
+/* the crew's sign-off line at the bottom of the card */
+.sign{margin:10px 0 0;padding-top:8px;border-top:2px dashed var(--grid);opacity:0;animation:rise .45s 2.3s cubic-bezier(.2,.9,.3,1.2) forwards}
+.sign .fr{font-size:13px}.sign .en{font-style:italic;margin-top:2px}
+/* the next step: jump to the schedule and the rink */
+.cta{display:flex;width:max-content;align-items:center;gap:10px;margin-top:20px;text-decoration:none;
+  font:700 15px var(--head);color:#fff;background:var(--deep);border:3px solid var(--deep-dark);border-radius:40px;
+  padding:10px 20px;box-shadow:0 6px 0 var(--deep-dark);opacity:0;animation:rise .6s 2.5s cubic-bezier(.2,.9,.3,1.2) forwards;transition:transform .15s,box-shadow .15s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--deep-dark)}
+.cta:active{transform:translateY(4px);box-shadow:0 2px 0 var(--deep-dark)}
+.cta span{display:inline-block;animation:bob2 1.4s ease-in-out infinite}
+@keyframes bob2{50%{transform:translateY(4px)}}
+/* wide screens: the button sits at the bottom right of the first screen, over the ice,
+   so it's always in view even when a short window makes the hero taller than the screen */
+@media (min-aspect-ratio:13/10){
+  .cta{position:absolute;z-index:3;right:4vw;top:calc(100vh - 110px);top:calc(100svh - 110px);margin:0}
+}
+
+@media (max-aspect-ratio:13/10){
+  .stage{height:auto;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+  .top{position:relative;order:-2;padding:14px 16px 0}
+  .panel{order:-1;position:relative;margin:0;width:auto;max-width:none;padding:14px 20px 8px}
+  .art{position:absolute;inset:0}
+  .sky-art{object-position:58% 50%}
+  .hero-space{display:block;flex:1 0 54vh}   /* room under the card where the painted duck skates */
+  h1{font-size:clamp(36px,12.5vw,56px);-webkit-text-stroke:2.5px var(--navy);text-shadow:0 6px 0 var(--navy)}
+  .sub{margin-top:14px;padding:9px 12px;border-radius:12px;box-shadow:0 6px 0 var(--ink);max-width:none;width:100%}
+  .panel .sub{max-width:none}
+  .head .fr{font-size:14px}.head .en{font-size:11px}
+  .sign .fr{font-size:12px}.sign .en{font-size:10.5px}
+  .cta{order:-1;position:relative;z-index:2;width:auto;justify-content:center;margin:8px 20px 0;font-size:14px;box-shadow:0 5px 0 var(--deep-dark)}   /* right under the card */
+  .rows{margin-top:7px;padding-top:7px;gap:4px}
+  .rows li{grid-template-columns:16px 1fr}
+  .rows i{font-size:12px;line-height:1.3}
+  .rows .fr{font-size:12px}.rows .en{font-size:10.5px}
+}
+/* phones: the photo fills the whole hero and is cropped to the rink; a navy wash keeps the card readable */
+@media (max-aspect-ratio:13/10) and (max-width:599px){
+  .stage{background:#173a5c}
+  .sky-art{object-position:62% 50%}
+  .hero-space{flex:1 0 62vw}   /* room under the card for the mascot */
+}
+@media (max-aspect-ratio:13/10) and (min-width:600px){
+  .panel{padding:20px 32px 8px}
+  .cta{margin:12px auto 0;width:max-content}
+  h1 .w{display:inline}
+  h1{font-size:clamp(48px,7.2vw,80px)}
+  .sub{max-width:720px;padding:10px 16px}
+  .panel .sub{max-width:720px}
+  .head .fr{font-size:16px}.head .en{font-size:12px}
+  .rows{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}
+  .rows .fr{font-size:13px}.rows .en{font-size:11px}
+}
+
+/* ---------- one heading recipe everywhere (from the hero): white Space Mono, navy outline, hard shadow ---------- */
+h2{font:700 clamp(36px,6vw,72px)/1 var(--head);margin:0;color:var(--white);letter-spacing:-.02em;
+  -webkit-text-stroke:2.5px var(--navy);paint-order:stroke fill;text-shadow:0 7px 0 var(--navy)}
+.h2en{font:italic 500 clamp(16px,2vw,22px)/1.3 var(--mono);color:var(--navy);margin:.7em 0 0}
+.sh{text-align:center;padding:0 16px}
+.reveal{opacity:0;transform:translateY(50px) rotate(var(--rot,0deg));transition:opacity .7s ease,transform .9s cubic-bezier(.2,.9,.3,1.15)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- sunset sky into the frozen pond ---------- */
+.sky{position:relative;padding:12vh 0 70px;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 1px,transparent 1px 24px),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.16) 0 1px,transparent 1px 24px),
+    linear-gradient(var(--peach1),var(--peach2) 85%,#f3b89a)}
+.shore{display:block;width:100%;height:46px;margin-top:-1px;background:var(--pond)}
+
+/* the pond is the ice zone: the cursor becomes the tiny duck and scrapes it (js/ice.js) */
+.ice-zone{position:relative;z-index:0;padding:20px 0 14vh;cursor:none;touch-action:pan-y;overflow-x:clip;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.5) 0 1px,transparent 1px 24px),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.5) 0 1px,transparent 1px 24px),
+    linear-gradient(var(--pond),#dde9f2)}
+.ice-zone > *{position:relative;z-index:1}
+.ice-zone a,.ice-zone button{cursor:pointer}
+.scratch{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:0}
+.skate-cursor{position:fixed;left:-100px;top:-100px;width:54px;height:54px;pointer-events:none;z-index:40;opacity:0;transition:opacity .15s;transform:translate(-55%,-97%);transform-origin:55% 97%}
+.skate-cursor img{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 0 rgba(26,26,26,.15))}
+.ice-hint{display:block;width:max-content;max-width:calc(100% - 32px);margin:0 auto 6vh;font:600 11px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--navy);
+  background:var(--ice);border:2px dashed var(--navy);border-radius:999px;padding:8px 14px;text-align:center;transition:opacity .8s}
+.ice-zone.scraped .ice-hint{opacity:0}
+.ice-hint .for-touch{display:none}
+@media (hover:none){.ice-zone{cursor:auto}.skate-cursor{display:none}.ice-hint .for-mouse{display:none}.ice-hint .for-touch{display:inline}}
+.glints{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.glints i{position:absolute;height:3px;border-radius:3px;background:rgba(255,255,255,.9);animation:glint 7s ease-in-out infinite}
+@keyframes glint{0%,100%{opacity:.2;transform:translateX(-20px)}50%{opacity:.9;transform:translateX(20px)}}
+
+/* ice floes resting on the frozen pond (shapes drawn by js/page.js) */
+.floes{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;flex-direction:column;gap:9vh}
+.floe{position:relative;width:min(760px,100%);--d:20px}
+.floe.l{align-self:flex-start;--rot:-2deg}
+.floe.r{align-self:flex-end;--rot:2deg;width:min(640px,100%)}
+.floe.c{align-self:center}
+.bob{position:relative;animation:float 6s ease-in-out infinite alternate}
+.floe:nth-child(2) .bob{animation-delay:-2s;animation-duration:7s}
+.floe:nth-child(3) .bob{animation-delay:-4s;animation-duration:6.5s}
+.floe:nth-child(4) .bob{animation-delay:-1s;animation-duration:7.5s}
+.floe:nth-child(5) .bob{animation-delay:-3s;animation-duration:6s}
+@keyframes float{from{transform:translateY(0) rotate(-.4deg)}to{transform:translateY(-6px) rotate(.4deg)}}
+.floe svg.slab{position:absolute;left:-6px;top:-6px;width:calc(100% + 12px);height:calc(100% + 12px + var(--d));overflow:visible}
+.fbody{position:relative;padding:40px 56px;text-align:center}
+.fk{display:block;font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--floe-side)}
+.ffr{display:block;font:700 clamp(20px,2.6vw,32px)/1.2 var(--head);color:var(--navy);margin-top:6px}
+.fen{display:block;font:italic 500 clamp(14px,1.6vw,18px)/1.4 var(--mono);color:var(--navy);margin-top:6px}
+.fa{margin:12px auto 0;max-width:56ch;font:500 clamp(14px,1.5vw,17px)/1.55 var(--mono);color:var(--navy)}
+.fa a,.cancel a{color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--peach2)}
+.fa a:hover,.cancel a:hover{text-decoration-color:var(--navy)}
+.dd{margin:16px auto 0;max-width:56ch}
+.dd summary{display:inline-flex;align-items:center;gap:8px;list-style:none;cursor:pointer;font:600 13px var(--mono);color:var(--ink);
+  background:var(--ice);border:2px solid var(--ink);border-radius:40px;padding:6px 14px;box-shadow:0 3px 0 var(--ink)}
+.dd summary::-webkit-details-marker{display:none}
+.dd summary::after{content:"▾";transition:transform .2s}
+.dd[open] summary::after{transform:rotate(180deg)}
+.dd p{margin:12px 0 0;font:500 clamp(12px,1.2vw,14px)/1.5 var(--mono);color:var(--navy)}
+.mini{display:inline-block;margin-top:16px;font:600 13px var(--mono);color:var(--ink);text-decoration:none;
+  border:3px solid var(--ink);border-radius:40px;padding:5px 14px;background:#fff;box-shadow:0 4px 0 var(--ink)}
+
+/* the Sunday line, on its floe: three stops joined by a dotted route */
+.route{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px;text-align:center}
+.route::before{content:"";position:absolute;left:16%;right:16%;top:26px;height:10px;
+  background:radial-gradient(circle,var(--deep) 3px,transparent 3.6px) 0 50%/14px 10px repeat-x}
+.stop{position:relative}
+.stop .t{width:56px;height:56px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:var(--ice);
+  border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink);font:700 13px var(--head);color:var(--navy)}
+.stop:nth-child(2) .t{background:var(--beak)}
+.stop b{display:block;margin-top:12px;font:700 16px/1.2 var(--head);color:var(--navy)}
+.stop span{display:block;font:500 12px/1.4 var(--mono);color:var(--navy);opacity:.8;margin-top:3px}
+.stop small{display:inline-block;margin-top:6px;font:600 10px var(--mono);letter-spacing:.08em;border:1px dashed var(--navy);border-radius:999px;padding:3px 8px;color:var(--navy)}
+.cancel{text-align:center;margin:9vh 16px 0}
+.cancel b{display:block;font:700 clamp(18px,2.2vw,26px) var(--head);color:var(--navy)}
+.cancel i{display:block;font:italic 500 clamp(14px,1.6vw,18px) var(--mono);color:var(--navy);margin-top:6px}
+
+/* ---------- graph paper notes: the crew ---------- */
+.edge{display:block;width:100%;height:70px;margin-top:-1px;background:var(--water2)}
+.paper{position:relative;padding:8vh 24px 14vh;background:
+  repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 24px),
+  repeating-linear-gradient(0deg,var(--grid) 0 1px,transparent 1px 24px),var(--cream)}
+/* on light paper the heading flips: navy letters with a warm orange hard shadow */
+.paper h2{color:var(--navy);-webkit-text-stroke:0;text-shadow:0 6px 0 var(--peach2)}
+.notes{max-width:1100px;margin:8vh auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:40px 28px}
+.note{background:var(--ice);border:4px solid var(--ink);border-radius:18px;box-shadow:0 10px 0 var(--ink);padding:0 22px 24px;overflow:hidden}
+.note:nth-child(odd){--rot:-2deg}.note:nth-child(even){--rot:2deg}
+.note .bar{height:12px;background:var(--beak);margin:0 -22px 18px;border-bottom:4px solid var(--ink)}
+.note:nth-child(2) .bar{background:var(--water2)}.note:nth-child(3) .bar{background:var(--floe-rim)}.note:nth-child(4) .bar{background:var(--peach2)}
+.note h3{margin:0;font:700 20px/1.2 var(--head);color:var(--navy)}
+.note h3 + .en{font:italic 500 14px var(--mono);margin:3px 0 14px}
+.note p{margin:0;font:600 15px/1.45 var(--mono);color:var(--ink)}
+.note p + p{font-weight:500;font-style:italic;font-size:14px;color:var(--navy);margin-top:8px}
+.note .go{display:inline-block;margin-top:14px;font:700 13px var(--head);color:var(--deep);text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- dusk: follow us ---------- */
+.deep{position:relative;padding:12vh 24px 14vh;text-align:center;background:
+  repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,transparent 1px 24px),
+  repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 1px,transparent 1px 24px),
+  linear-gradient(var(--water2),#3f5f9a 55%,#2d3f78)}
+.deep .h2en{color:var(--peach1)}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;margin:7vh auto 0;max-width:900px}
+.links a{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;min-width:220px;
+  font:700 17px var(--head);color:#fff;background:var(--deep);border:5px solid var(--deep-dark);border-radius:40px;
+  padding:14px 26px;box-shadow:0 12px 0 var(--deep-dark);transition:transform .15s,box-shadow .15s}
+.links a small{font:500 13px var(--mono);opacity:.9}
+.links a:hover{transform:translateY(-4px);box-shadow:0 16px 0 var(--deep-dark)}
+.links a:active{transform:translateY(8px);box-shadow:0 4px 0 var(--deep-dark)}
+.motto{margin:10vh 0 0;font:700 clamp(20px,3vw,34px)/1.3 var(--head);color:var(--floe)}
+.motto em{font-style:normal;color:var(--peach1)}
+.foot{margin-top:24px;font:500 13px var(--mono);color:rgba(255,255,255,.75)}
+
+@media (max-width:700px){
+  .floes{gap:7vh;padding:0 16px}
+  .floe,.floe.r{width:100%;--d:14px}
+  .fbody{padding:26px 20px}
+  .route{grid-template-columns:1fr;gap:20px}
+  .route::before{display:none}   /* stacked stops: no connecting line through the labels */
+  .paper{padding:8vh 16px 10vh}
+  .links a{min-width:0;width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  .bob,.glints i,.kicker{animation:none}.kicker{opacity:1}
+  .reveal{opacity:1;transform:none;transition:none}
+  .sky-art,.mascot,.sub,.rows li,.sign,.cta,.cta span{animation:none}
+  .sub,.rows li,.sign,.cta{opacity:1}
+}
